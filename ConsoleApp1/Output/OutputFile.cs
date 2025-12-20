@@ -11,7 +11,7 @@ namespace LogisticsSystem
             foreach (var delivery in deliveries)
             {
                 lines.Add(
-                    $"{delivery.Order.Id};{delivery.Client.Name};{delivery.Client.Coordinates.Item1};{delivery.Client.Coordinates.Item2};{delivery.Courier.Id}"
+                    $"{delivery.Order.Id},{delivery.Client.Name},{delivery.Client.Coordinates.Item1},{delivery.Client.Coordinates.Item2},{delivery.Courier.Id}"
                 );
             }
 

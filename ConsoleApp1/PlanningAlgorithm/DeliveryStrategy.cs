@@ -36,7 +36,6 @@ namespace LogisticsSystem
                 ApplyPlanToCourier(courier, pickupPlan, delivery, totalTime);
 
                 delivery.Courier = courier;
-                delivery.Status = DeliveryStatus.InProgress;
             }
         }
 
