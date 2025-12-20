@@ -8,25 +8,20 @@ namespace LogisticsSystem
         public string Name { get; }
         public Transport Transport { get; }
         public int CurrentCapacity { get; set; }
-        public (double, double) Coordinates { get; private set; }
-        public int WorkTime { get; private set; } // начальная 600.
-        public Dictionary<Good, int> Bag { get; private set; } // сумка с товарами. пуста изначально.
+        public (double, double) Coordinates { get; set; }
+        public int WorkTime { get; set; }
+        public Dictionary<Good, int> Bag { get; private set; }
+        public List<RouteStep> Plan { get; } = new List<RouteStep>();
 
         public Courier(int id, string name, Transport transport, (double, double) coordinates)
         {
             Id = id;
             Name = name;
             Transport = transport;
-            Coordinates = coordinates; // доп начальное состояние. вынести в отдельную функцию в классе warehouse?
+            Coordinates = coordinates;
             WorkTime = 600;
             CurrentCapacity = transport.Capacity;
             Bag = new Dictionary<Good, int>();
-        }
-
-        public void Move((double, double) newCoordinates, int travelTime)
-        {
-            Coordinates = newCoordinates;
-            WorkTime -= travelTime;
         }
 
         public void StoreGoods(Good good, int quantity)

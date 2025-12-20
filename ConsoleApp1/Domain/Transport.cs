@@ -5,7 +5,7 @@ namespace LogisticsSystem
     abstract class Transport
     {
         public abstract string Name { get; }
-        public abstract int Capacity { get;}
+        public abstract int Capacity { get; }
         public abstract int Speed { get; }
 
         public int Time((double, double) warehouseCoordinates, (double, double) clientCoordinates)
@@ -13,7 +13,21 @@ namespace LogisticsSystem
             double Distance =
                 Math.Abs(warehouseCoordinates.Item1 - clientCoordinates.Item1)
                 + Math.Abs(warehouseCoordinates.Item2 - clientCoordinates.Item2);
-            return (int)(Speed * Distance);
+            return (int)(Distance / Speed);
+        }
+    }
+
+    class TransportFactory
+    {
+        public static Transport Create(string type)
+        {
+            return type switch
+            {
+                "Car" => new CarTransport(),
+                "Bike" => new BikeTransport(),
+                "Human" => new HumanTransport(),
+                _ => throw new NotImplementedException(),
+            };
         }
     }
 
